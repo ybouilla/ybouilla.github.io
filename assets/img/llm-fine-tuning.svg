@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- LLM fine-tuning, animated: on the left LoRA (the frozen weights W stay grey, only the thin matrices
+       B and A are trained), on the right self-training (unlabelled dots get pseudo-labels, round after round).
+       Pure CSS, so it also plays when the SVG is shown with an <img> tag. -->
+  <style>
+    text { font: 700 12px ui-monospace, Consolas, monospace; text-anchor: middle; }
+    .w { animation: train 3s ease-in-out infinite; }
+    @keyframes train { 0%, 100% { opacity: .3; } 40% { opacity: 1; } }
+    .u { fill: #475569; animation: 9s ease-out infinite; }
+    .u1 { animation-name: u1; } @keyframes u1 { 0%, 37% { fill: #475569; } 41%, 96% { fill: #22d3ee; } 100% { fill: #475569; } }
+    .u2 { animation-name: u2; } @keyframes u2 { 0%, 44% { fill: #475569; } 48%, 96% { fill: #a78bfa; } 100% { fill: #475569; } }
+    .u3 { animation-name: u3; } @keyframes u3 { 0%, 51% { fill: #475569; } 55%, 96% { fill: #22d3ee; } 100% { fill: #475569; } }
+    .u4 { animation-name: u4; } @keyframes u4 { 0%, 58% { fill: #475569; } 62%, 96% { fill: #a78bfa; } 100% { fill: #475569; } }
+    .u5 { animation-name: u5; } @keyframes u5 { 0%, 65% { fill: #475569; } 69%, 96% { fill: #a78bfa; } 100% { fill: #475569; } }
+    .u6 { animation-name: u6; } @keyframes u6 { 0%, 72% { fill: #475569; } 76%, 96% { fill: #22d3ee; } 100% { fill: #475569; } }
+    .u7 { animation-name: u7; } @keyframes u7 { 0%, 79% { fill: #475569; } 83%, 96% { fill: #a78bfa; } 100% { fill: #475569; } }
+    .loop { transform-box: view-box; transform-origin: 254px 86px; animation: spin 4.5s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .u:nth-child(odd) { fill: #22d3ee; } .u:nth-child(even) { fill: #a78bfa; } }
+  </style>
+  <rect width="320" height="180" fill="#0b1224"/>
+
+  <!-- W + B x A -->
+  <g fill="#334155"><rect x="16" y="57" width="10" height="10" rx="2"/><rect x="28" y="57" width="10" height="10" rx="2"/><rect x="40" y="57" width="10" height="10" rx="2"/><rect x="52" y="57" width="10" height="10" rx="2"/><rect x="64" y="57" width="10" height="10" rx="2"/><rect x="16" y="69" width="10" height="10" rx="2"/><rect x="28" y="69" width="10" height="10" rx="2"/><rect x="40" y="69" width="10" height="10" rx="2"/><rect x="52" y="69" width="10" height="10" rx="2"/><rect x="64" y="69" width="10" height="10" rx="2"/><rect x="16" y="81" width="10" height="10" rx="2"/><rect x="28" y="81" width="10" height="10" rx="2"/><rect x="40" y="81" width="10" height="10" rx="2"/><rect x="52" y="81" width="10" height="10" rx="2"/><rect x="64" y="81" width="10" height="10" rx="2"/><rect x="16" y="93" width="10" height="10" rx="2"/><rect x="28" y="93" width="10" height="10" rx="2"/><rect x="40" y="93" width="10" height="10" rx="2"/><rect x="52" y="93" width="10" height="10" rx="2"/><rect x="64" y="93" width="10" height="10" rx="2"/><rect x="16" y="105" width="10" height="10" rx="2"/><rect x="28" y="105" width="10" height="10" rx="2"/><rect x="40" y="105" width="10" height="10" rx="2"/><rect x="52" y="105" width="10" height="10" rx="2"/><rect x="64" y="105" width="10" height="10" rx="2"/></g>
+  <path d="M84 86h10M89 81v10" stroke="#94a3b8" stroke-width="2"/>
+  <g fill="#22d3ee"><rect class="w" style="animation-delay:0.00s" x="104" y="57" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.12s" x="104" y="69" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.24s" x="104" y="81" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.36s" x="104" y="93" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.48s" x="104" y="105" width="10" height="10" rx="2"/></g>
+  <path d="M119 82l7 7M126 82l-7 7" stroke="#94a3b8" stroke-width="2"/>
+  <g fill="#a78bfa"><rect class="w" style="animation-delay:0.00s" x="132" y="81" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.12s" x="144" y="81" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.24s" x="156" y="81" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.36s" x="168" y="81" width="10" height="10" rx="2"/><rect class="w" style="animation-delay:0.48s" x="180" y="81" width="10" height="10" rx="2"/></g>
+  <text x="45" y="134" fill="#94a3b8">W</text><text x="109" y="134" fill="#22d3ee">B</text><text x="161" y="134" fill="#a78bfa">A</text>
+
+  <!-- Self-training loop -->
+  <g class="loop" fill="none" stroke="#2dd4bf" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M218 86a36 36 0 0 1 61.500-25.500M279.500 52v8.500h-8.500"/>
+    <path d="M290 86a36 36 0 0 1-61.500 25.500M228.500 120v-8.500h8.500"/>
+  </g>
+  <g><circle class="u u1" cx="246" cy="72" r="4"/><circle class="u u2" cx="262" cy="72" r="4"/><circle class="u u3" cx="238" cy="86" r="4"/><circle class="u u4" cx="254" cy="86" r="4"/><circle class="u u5" cx="270" cy="86" r="4"/><circle class="u u6" cx="246" cy="100" r="4"/><circle class="u u7" cx="262" cy="100" r="4"/></g>
+</svg>

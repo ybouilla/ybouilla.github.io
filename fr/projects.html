@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Projets · Yannick Bouillard</title>
-  <meta name="description" content="Projets de Yannick Bouillard : Federated Learning, data engineering, imagerie médicale, signal et applications web.">
+  <meta name="description" content="Projets de Yannick Bouillard : Federated Learning, MLOps et LLM, data engineering, imagerie médicale, signal et applications web.">
   <link rel="alternate" hreflang="en" href="../en/projects.html">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="stylesheet" href="../assets/style.css">
@@ -27,7 +27,7 @@
     <canvas class="hero-bg" aria-hidden="true"></canvas>
     <div class="wrap hero-inner">
       <h1>Projets</h1>
-      <p>Une sélection de projets professionnels et personnels. Le code est disponible sur GitHub.</p>
+      <p>De l'apprentissage fédéré à l'hôpital au red teaming de LLM. Le code est sur GitHub.</p>
     </div>
   </section>
 
@@ -37,6 +37,7 @@
       <button type="button" data-filter="fl" aria-pressed="false">Federated Learning</button>
       <button type="button" data-filter="data" aria-pressed="false">Data engineering</button>
       <button type="button" data-filter="vision" aria-pressed="false">Vision par ordinateur</button>
+      <button type="button" data-filter="mlops" aria-pressed="false">MLOps</button>
       <button type="button" data-filter="sante" aria-pressed="false">Santé &amp; signal</button>
       <button type="button" data-filter="web" aria-pressed="false">Web</button>
     </div>
@@ -46,7 +47,7 @@
         <img class="thumb" src="../assets/img/view_tracking.gif" alt="Vue caméra CARLA avec points LiDAR et boîtes 3D détectées" loading="lazy">
         <span class="domain">Véhicule autonome</span>
         <h3>Détection 3D &amp; suivi de véhicules</h3>
-        <p>LiDAR + caméra sémantique sous CARLA : PointPainting + PointPillars (tête CenterPoint) comparé à une baseline DBSCAN, suivi multi-objets par filtre de Kalman et prédiction de trajectoire jusqu'à 0,25 s. F1 de détection de 0,09 (baseline) à 0,55, MOTA 0,32, IDF1 0,55, avec une analyse des limites (rappel, surapprentissage).</p>
+        <p>Détecte, suit et anticipe la trajectoire des usagers de la route sous CARLA en fusionnant LiDAR et caméra sémantique. PointPillars fait passer le F1 de détection de 0,09 (baseline DBSCAN) à 0,55. Le suivi par filtre de Kalman atteint un MOTA de 0,32 et un IDF1 de 0,55, avec seulement 2 changements d'identité. Principale limite : un rappel faible sur les camionnettes.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">CARLA</span><span class="tag">PointPillars</span><span class="tag">Filtre de Kalman</span><span class="tag">DBSCAN</span></div>
         <div class="links"><a href="https://github.com/ybouilla/tracking">Rapport</a><span class="gh-meta" data-repo="ybouilla/tracking"></span></div>
       </article>
@@ -55,8 +56,8 @@
         <img class="thumb logo" src="../assets/img/federated-learning.gif" alt="Logo de Fed-BioMed" loading="lazy">
         <span class="domain">Federated Learning</span>
         <h3>Fed-BioMed</h3>
-        <p>Plateforme open source d'apprentissage fédéré pour la santé, déployée dans plusieurs réseaux hospitaliers en France et en Allemagne. Back-end, APIs, pipelines PACS, MLOps.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">gRPC</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">scikit-learn</span><span class="tag">pyTorch</span><span class="tag">TensorFlow</span></div>
+        <p>Entraîner des modèles entre hôpitaux sans déplacer les données des patients. Cette plateforme open source est déployée dans des réseaux hospitaliers en France et en Allemagne. J'ai travaillé sur le back-end, les APIs, les pipelines PACS et le MLOps.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">gRPC</span><span class="tag">React</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">scikit-learn</span><span class="tag">TensorFlow</span></div>
         <div class="links"><a href="https://github.com/fedbiomed/fedbiomed">Code</a><span class="gh-meta" data-repo="fedbiomed/fedbiomed"></span></div>
       </article>
 
@@ -64,7 +65,7 @@
         <img class="thumb contain" src="../assets/img/federated-kmeans.jpg" alt="Jeux de données répartis entre quatre clients fédérés" loading="lazy">
         <span class="domain">Federated Learning</span>
         <h3>Algorithmes fédérés non supervisés</h3>
-        <p>K-means et fuzzy k-means fédérés comparés au k-means local, ACP incrémentale, règles d'association et propagation d'affinité, avec étude de l'hétérogénéité des données.</p>
+        <p>Du clustering sans centraliser les données : k-means et fuzzy k-means fédérés, comparés au k-means local sur quatre clients. Également : ACP incrémentale, règles d'association, propagation d'affinité et effet de l'hétérogénéité des données.</p>
         <div class="tags"><span class="tag">scikit-learn</span><span class="tag">NumPy</span><span class="tag">Jupyter</span></div>
         <div class="links"><a href="https://github.com/ybouilla/federated-k-means">Code</a><span class="gh-meta" data-repo="ybouilla/federated-k-means"></span></div>
       </article>
@@ -73,7 +74,7 @@
         <img class="thumb" src="../assets/img/dataset-api.svg" alt="Schéma de l'API Dataset reliant les sources de données aux frameworks ML" loading="lazy">
         <span class="domain">Architecture logicielle</span>
         <h3>Refonte de l'API Dataset</h3>
-        <p>Proposition d'architecture pour une API de données unifiée dans Fed-BioMed : extensibilité (BIDS), indépendance vis-à-vis des frameworks ML, préparation à l'analytique fédérée.</p>
+        <p>Une seule API de données pour tous les frameworks ML de Fed-BioMed. Une proposition d'architecture qui facilite l'ajout de formats (BIDS), évite à l'utilisateur le code propre à chaque framework et prépare l'analytique fédérée.</p>
         <div class="tags"><span class="tag">Python</span><span class="tag">Design patterns</span></div>
         <div class="links"><a href="https://github.com/ybouilla/dataset_design">Code</a><span class="gh-meta" data-repo="ybouilla/dataset_design"></span></div>
       </article>
@@ -82,26 +83,67 @@
         <img class="thumb" src="../assets/img/pipeline.svg" alt="Schéma d'un pipeline de données en plusieurs étapes" loading="lazy">
         <span class="domain">Data engineering</span>
         <h3>Pipeline de données incrémental</h3>
-        <p>Simulation d'un cycle de vie complet : génération de données synthétiques, validation, transformation Python + SQL, stockage SQLite, traitement incrémental et suite de tests.</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">SQLite</span><span class="tag">PosgresSQL</span><span class="tag">Docker</span><span class="tag">Docker Compose</span><span class="tag">dbt</span><span class="tag">pytest</span></div>
+        <p>Ne traiter que ce qui a changé. Un cycle de vie complet sur des abonnements simulés : génération, validation (Pandera, dbt), transformation Python et SQL, stockage PostgreSQL et chargements incrémentaux suivis par watermarks. Conteneurisé et testé.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">pandas</span><span class="tag">SQL</span><span class="tag">dbt</span><span class="tag">Pandera</span><span class="tag">PostgreSQL</span><span class="tag">SQLite</span><span class="tag">Docker Compose</span><span class="tag">pytest</span></div>
         <div class="links"><a href="https://github.com/ybouilla/incremental_pipeline">Code</a><span class="gh-meta" data-repo="ybouilla/incremental_pipeline"></span></div>
+      </article>
+
+      <article class="card reveal" data-cat="data">
+        <img class="thumb" src="../assets/img/ml-pipeline-agent.svg" alt="Animation : un agent IA remonte d'une alerte de dérive jusqu'à sa cause dans les données" loading="lazy">
+        <span class="domain">Data engineering</span>
+        <h3>Un pipeline ML à casser exprès</h3>
+        <p>Un pipeline ML réaliste, conçu pour tester la capacité des agents IA à diagnostiquer des pannes. On injecte des données périmées, des chargements partiels ou une dérive, et les contrôles, métriques et alertes réagissent. L'injection de pannes et le monitoring sont en place ; la notation automatique des agents est la prochaine étape.</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Airflow</span><span class="tag">DuckDB</span><span class="tag">Spark</span><span class="tag">MLflow</span><span class="tag">Great Expectations</span><span class="tag">Evidently</span><span class="tag">Prometheus</span><span class="tag">Grafana</span><span class="tag">Docker Compose</span><span class="tag">pytest</span></div>
+        <div class="links"><a href="https://github.com/ybouilla/ml_pipeline">Code</a><span class="gh-meta" data-repo="ybouilla/ml_pipeline"></span>
+        <a href="https://ybouilla.github.io/ml_pipeline/">Documentation</a><span class="gh-meta" data-repo="ybouilla.github.io/ml_pipeline"></span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="mlops">
+        <img class="thumb" src="../assets/img/mcp-vllm.svg" alt="Animation : un document classé par un serveur MCP avec un modèle servi par vLLM" loading="lazy">
+        <span class="domain">MLOps</span>
+        <h3>Serveur MCP sur un LLM local</h3>
+        <p>Trie les demandes et les documents d'un support santé avec un modèle qui tourne sur votre propre machine (Qwen quantifié, servi par vLLM). Il a classé 18 demandes fictives sur 20 dans la bonne catégorie, avec une latence médiane d'environ 1 seconde. Projet vérifié par <a href="https://m8ven.ai/">m8ven</a>.</p>
+        <div class="tags"><span class="tag">MCP</span><span class="tag">vLLM</span><span class="tag">Qwen</span><span class="tag">Python</span><span class="tag">pytest</span></div>
+        <div class="links"><a href="https://github.com/ybouilla/mcp_server">Code</a><span class="gh-meta" data-repo="ybouilla/mcp_server"></span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="mlops">
+        <img class="thumb" src="../assets/img/llm-guards.svg" alt="Animation : un prompt normal traverse les protections du LLM, une injection de prompt est bloquée" loading="lazy">
+        <span class="domain">MLOps</span>
+        <h3>LLM on-premise : protections et red teaming</h3>
+        <p>Un LLM open-weight derrière plusieurs couches de défense : détection d'injections, sécurité des contenus, règles de sortie et droits d'accès par utilisateur. Puis je l'ai attaqué : sur 79 prompts garak, les protections ont fait passer les fuites du secret de 6 à 0. Projet référencé par <a href="https://ai.lounge.ai/">Lounge.AI</a>.</p>
+        <div class="tags"><span class="tag">Garak</span><span class="tag">Promptfoo</span><span class="tag">Granite Guardian</span><span class="tag">Gandalf</span><span class="tag">Cerbos</span><span class="tag">GraphRAG (Neo4j)</span><span class="tag">FastAPI</span><span class="tag">pytest</span></div>
+        <div class="links"><a href="https://github.com/ybouilla/llm_rag_guards">Code</a><span class="gh-meta" data-repo="ybouilla/llm_rag_guards"></span>
+        </div>
+      </article>
+
+      <article class="card reveal" data-cat="mlops">
+        <img class="thumb" src="../assets/img/llm-fine-tuning.svg" alt="Animation : entraînement des matrices LoRA et pseudo-étiquetage de données" loading="lazy">
+        <span class="domain">MLOps</span>
+        <h3>Fine-tuning et self-training de LLM</h3>
+        <p>MedGemma 4B ajusté par QLoRA sur un GPU Colab gratuit : l'exactitude passe de 63 % à 99 % pour reconnaître une maladie parmi six à partir des symptômes. Une simple baseline TF-IDF fait aussi bien sur ce jeu de données facile, et je le précise. Avec un notebook de self-training pour les cas où les labels sont rares (pseudo-labels, Noisy Student).</p>
+        <div class="tags"><span class="tag">MedGemma</span><span class="tag">PEFT</span><span class="tag">QLoRA</span><span class="tag">Jupyter</span></div>
+        <div class="links"><a href="https://github.com/ybouilla/llm_fine_tuning">Code</a><span class="gh-meta" data-repo="ybouilla/llm_fine_tuning"></span>
+        </div>
       </article>
 
       <article class="card reveal" data-cat="web data">
         <img class="thumb" src="../assets/img/movie_interface_stats.gif" alt="Capture de l'interface d'exploration de films" loading="lazy" style="object-position:top">
         <span class="domain">Data visualisation</span>
         <h3>Visualisation d'une base de films</h3>
-        <p>Challenge Hi! PARIS : plateforme web pour explorer une base de données de films. Déploiement conteneurisé avec serveur d'application et reverse proxy.</p>
-        <div class="tags"><span class="tag">JavaScript</span><span class="tag">Python</span><span class="tag">Gunicorn</span><span class="tag">Nginx</span><span class="tag">Cloudflare</span><span class="tag">Docker</span><span class="tag">pytest</span><span class="tag">playwrigth</span><span class="tag">Docker Compose</span><span class="tag">locust</span></div>
-        <div class="links"><a href="https://github.com/ybouilla/hiparis_project">Code</a><span class="gh-meta" data-repo="ybouilla/hiparis_project"></span></div>
+        <p>Un petit explorateur de films construit comme un service de production : réplicas avec répartition de charge, cache à plusieurs niveaux, conteneurs durcis et une CI qui couvre tests, charge et performances.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">Gunicorn</span><span class="tag">Nginx</span><span class="tag">PostgreSQL</span><span class="tag">Docker Compose</span><span class="tag">Cloudflare</span><span class="tag">pytest</span><span class="tag">Playwright</span><span class="tag">Locust</span></div>
+        <div class="links"><a href="https://github.com/ybouilla/secure_movie_website">Code</a><span class="gh-meta" data-repo="ybouilla/secure_movie_website"></span></div>
       </article>
 
       <article class="card reveal" data-cat="sante web">
         <img class="thumb" src="../assets/img/ecg.jpg" style="object-position:top" alt="Capture de l'application d'analyse ECG" loading="lazy">
         <span class="domain">Santé &amp; web</span>
         <h3>Suivi cardiaque (ECG)</h3>
-        <p>Application web pour importer un enregistrement ECG et calculer la fréquence cardiaque. Front-end React, API Flask, tests back-end.</p>
-        <div class="tags"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">pytest</span><span class="tag">React</span><span class="tag">tslearn</span></div>
+        <p>Importez un enregistrement ECG, obtenez la fréquence cardiaque. Front-end React, API Flask et tests back-end.</p>
+        <div class="tags"><span class="tag">React</span><span class="tag">Flask</span><span class="tag">tslearn</span><span class="tag">pytest</span></div>
         <div class="links"><a href="https://github.com/ybouilla/project_rxa1">Code</a><span class="gh-meta" data-repo="ybouilla/project_rxa1"></span></div>
       </article>
 
@@ -109,8 +151,8 @@
         <img class="thumb" src="../assets/img/segmentation.jpg" alt="Segmentation d'anévrismes par Graph Cut" loading="lazy" style="object-position:right center">
         <span class="domain">Imagerie médicale</span>
         <h3>Vision par ordinateur</h3>
-        <p>Filtrage, segmentation semi-automatique d'anévrismes (Graph Cut, SLIC), deep learning (YOLO) et métriques d'évaluation (Dice, IoU, Hausdorff).</p>
-        <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">YOLO</span><span class="tag">openCV</span><span class="tag">skimage</span></div>
+        <p>Segmentation semi-automatique d'anévrismes par Graph Cut et superpixels SLIC : Dice de 0,89 à 0,90 sur trois anévrismes. Également : filtrage, YOLO et métriques d'évaluation (IoU, Hausdorff).</p>
+        <div class="tags"><span class="tag">Python</span><span class="tag">Jupyter</span><span class="tag">YOLO</span><span class="tag">OpenCV</span><span class="tag">scikit-image</span></div>
         <div class="links"><a href="https://github.com/ybouilla/computervision">Code</a><span class="gh-meta" data-repo="ybouilla/computervision"></span></div>
       </article>
 
@@ -118,7 +160,7 @@
         <img class="thumb" src="../assets/img/github_bande_plethysmo.png" alt="Signaux respiratoires thoracique et abdominal et boucle de phase" loading="lazy">
         <span class="domain">Signal physiologique</span>
         <h3>Pléthysmographie respiratoire</h3>
-        <p>Calibration de bandes de pléthysmographie par régression linéaire  multiple, filtres autorégressifs et MLP pour estimer le volume courant, et calcul de l'angle de phase (Konno &amp; Mead).</p>
+        <p>Estime le volume courant à partir de bandes thoracique et abdominale, pour les traitements où le débit est difficile à mesurer. Calibration par régression linéaire multiple, filtres autorégressifs et MLP, et angle de phase (Konno &amp; Mead) pour quantifier l'asynchronisme respiratoire.</p>
         <div class="tags"><span class="tag">MATLAB</span><span class="tag">Excel VBA</span><span class="tag">Traitement du signal</span></div>
         <div class="links"><a href="https://github.com/ybouilla/bandes_plethysmographies">Code</a><span class="gh-meta" data-repo="ybouilla/bandes_plethysmographies"></span></div>
       </article>

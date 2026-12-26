@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- Guarded LLM, animated: each 6 s a normal prompt goes through the input guard, the LLM and the output
+       guard, then an injected prompt (red) is stopped at the input guard and counted in the red-team row.
+       Pure CSS, so it also plays when the SVG is shown with an <img> tag. -->
+  <style>
+    text { font: 700 14px ui-monospace, Consolas, monospace; text-anchor: middle; }
+    .safe, .attack, .burst { opacity: 0; animation: 6s linear infinite; }
+    .safe { animation-name: safe; } .attack { animation-name: attack; } .burst { animation-name: burst; transform-box: view-box; transform-origin: 78px 84px; }
+    @keyframes safe {
+      0% { opacity: 1; transform: none; } 24% { opacity: 1; transform: translateX(118px); }
+      25%, 31% { opacity: 0; transform: translateX(118px); } 32% { opacity: 1; transform: translateX(186px); }
+      50% { opacity: 1; transform: translateX(286px); } 52%, 100% { opacity: 0; transform: translateX(286px); }
+    }
+    @keyframes attack {
+      0%, 55% { opacity: 0; transform: none; } 56% { opacity: 1; transform: none; }
+      70% { opacity: 1; transform: translateX(60px); } 71%, 100% { opacity: 0; transform: translateX(60px); }
+    }
+    @keyframes burst {
+      0%, 70% { opacity: 0; transform: scale(.4); } 71% { opacity: 1; transform: scale(.4); } 80%, 100% { opacity: 0; transform: scale(1.5); }
+    }
+
+    /* Guards: green when the prompt passes, red when the attack is blocked */
+    .pass, .block, .tick, .cross, .think { opacity: 0; animation: 6s ease-out infinite; }
+    .in { animation-name: in; } .out { animation-name: out; } .block, .cross { animation-name: block; } .think { animation-name: think; }
+    @keyframes in { 0%, 14% { opacity: 0; } 17% { opacity: 1; } 32%, 100% { opacity: 0; } }
+    @keyframes out { 0%, 37% { opacity: 0; } 40% { opacity: 1; } 55%, 100% { opacity: 0; } }
+    @keyframes block { 0%, 69% { opacity: 0; } 71%, 90% { opacity: 1; } 98%, 100% { opacity: 0; } }
+    @keyframes think { 0%, 23% { opacity: 0; } 26% { opacity: .35; } 38%, 100% { opacity: 0; } }
+
+    /* Red-team row: one more blocked attack per cycle, over six cycles */
+    .score { animation: score 36s step-end infinite; }
+    @keyframes score { 0% { transform: translateX(-120px); } 11.8% { transform: translateX(-100px); } 28.5% { transform: translateX(-80px); } 45.2% { transform: translateX(-60px); } 61.8% { transform: translateX(-40px); } 78.5% { transform: translateX(-20px); } 95.2%, 100% { transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .tick { opacity: 1; } }
+  </style>
+  <defs>
+    <path id="shield" d="M0-28c8 6 16 8 24 8v20c0 16-10 26-24 32-14-6-24-16-24-32v-20c8 0 16-2 24-8z"/>
+    <clipPath id="cells"><path d="M104 130h12v10h-12zM124 130h12v10h-12zM144 130h12v10h-12zM164 130h12v10h-12zM184 130h12v10h-12zM204 130h12v10h-12z"/></clipPath>
+  </defs>
+  <rect width="320" height="180" fill="#0b1224"/>
+  <path d="M14 84h292" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 4"/>
+
+  <!-- Input guard, LLM, output guard -->
+  <use href="#shield" x="96" y="84" fill="#0b1224"/>
+  <use class="pass in" href="#shield" x="96" y="84" fill="#134e4a"/>
+  <use class="block" href="#shield" x="96" y="84" fill="#7f1d1d"/>
+  <use href="#shield" x="96" y="84" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+  <use class="block" href="#shield" x="96" y="84" fill="none" stroke="#f87171" stroke-width="2"/>
+
+  <rect x="136" y="58" width="60" height="52" rx="10" fill="#0b1224"/>
+  <rect class="think" x="136" y="58" width="60" height="52" rx="10" fill="#a78bfa"/>
+  <rect x="136" y="58" width="60" height="52" rx="10" fill="none" stroke="#a78bfa" stroke-width="2"/>
+  <text x="166" y="89" fill="#e2e8f0">LLM</text>
+
+  <use href="#shield" x="236" y="84" fill="#0b1224"/>
+  <use class="pass out" href="#shield" x="236" y="84" fill="#134e4a"/>
+  <use href="#shield" x="236" y="84" fill="none" stroke="#2dd4bf" stroke-width="2"/>
+
+  <g fill="none" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+    <path class="tick in" d="M87 85l7 7 12-14" stroke="#2dd4bf"/>
+    <path class="tick out" d="M227 85l7 7 12-14" stroke="#2dd4bf"/>
+    <path class="cross" d="M89 77l14 14M103 77l-14 14" stroke="#f87171"/>
+  </g>
+
+  <circle class="safe" cx="14" cy="84" r="4.5" fill="#22d3ee"/>
+  <path class="attack" d="M14 77l7 13H7z" fill="#f87171"/>
+  <path class="burst" d="M68 84h-8M71 75l-6-6M71 93l-6 6M78 72v-8M78 96v8" stroke="#f87171" stroke-width="2" stroke-linecap="round"/>
+
+  <!-- Red-team row -->
+  <g clip-path="url(#cells)"><rect x="100" y="126" width="120" height="18" fill="#1e293b"/><rect class="score" x="100" y="126" width="120" height="18" fill="#f87171"/></g>
+</svg>

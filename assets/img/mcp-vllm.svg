@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- MCP server with vLLM, animated: each 6 s a document goes through the MCP server to the model served
+       by vLLM, the tokens stream back, the document gets its class, and the benchmark row fills up.
+       Pure CSS, so it also plays when the SVG is shown with an <img> tag. -->
+  <style>
+    text { font: 700 13px ui-monospace, Consolas, monospace; text-anchor: middle; }
+    .req, .tok { opacity: 0; animation: 6s linear infinite; }
+    .r1 { animation-name: r1; } .r2 { animation-name: r2; }
+    @keyframes r1 { 0% { opacity: 1; transform: none; } 12% { opacity: 1; transform: translateX(52px); } 13%, 100% { opacity: 0; transform: translateX(52px); } }
+    @keyframes r2 { 0%, 17% { opacity: 0; transform: none; } 18% { opacity: 1; transform: none; } 30% { opacity: 1; transform: translateX(52px); } 31%, 100% { opacity: 0; transform: translateX(52px); } }
+    /* Tokens stream back one by one: vLLM to MCP, then MCP to the document */
+    .t1 { animation-name: t1; } .t2 { animation-name: t2; }
+    @keyframes t1 { 0%, 37% { opacity: 0; transform: none; } 38% { opacity: 1; transform: none; } 50% { opacity: 1; transform: translateX(-52px); } 51%, 100% { opacity: 0; transform: translateX(-52px); } }
+    @keyframes t2 { 0%, 52% { opacity: 0; transform: none; } 53% { opacity: 1; transform: none; } 65% { opacity: 1; transform: translateX(-52px); } 66%, 100% { opacity: 0; transform: translateX(-52px); } }
+    .k2 { animation-delay: .25s; } .k3 { animation-delay: .5s; }
+
+    .box { fill-opacity: .06; animation: 6s ease-out infinite; }
+    .mcp { animation-name: mcp; } .gpu { animation-name: gpu; }
+    @keyframes mcp { 0%, 11% { fill-opacity: .06; } 14% { fill-opacity: .35; } 28%, 49% { fill-opacity: .06; } 53% { fill-opacity: .35; } 68%, 100% { fill-opacity: .06; } }
+    @keyframes gpu { 0%, 29% { fill-opacity: .06; } 33%, 46% { fill-opacity: .4; } 58%, 100% { fill-opacity: .06; } }
+
+    .class { animation: class 6s ease-out infinite; }
+    @keyframes class { 0%, 72% { opacity: 0; } 77%, 96% { opacity: 1; } 100% { opacity: 0; } }
+
+    /* Benchmark: one more document scored per cycle, over seven cycles */
+    .score { animation: score 42s step-end infinite; }
+    @keyframes score { 0% { transform: translateX(-120px); } 10.7% { transform: translateX(-100px); } 25% { transform: translateX(-80px); } 39.3% { transform: translateX(-60px); } 53.6% { transform: translateX(-40px); } 67.9% { transform: translateX(-20px); } 82.1%, 100% { transform: none; } }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+  </style>
+  <defs><clipPath id="cells"><path d="M94 130h12v10H94zM114 130h12v10h-12zM134 130h12v10h-12zM154 130h12v10h-12zM174 130h12v10h-12zM194 130h12v10h-12zM214 130h12v10h-12z"/></clipPath></defs>
+  <rect width="320" height="180" fill="#0b1224"/>
+
+  <g fill="none" stroke="#475569" stroke-width="1.5" stroke-dasharray="3 4">
+    <path d="M66 74h58M66 90h58M196 74h58M196 90h58"/>
+  </g>
+
+  <!-- Document -->
+  <path d="M22 52h28l12 12v48H22z" fill="#22d3ee" fill-opacity=".08" stroke="#22d3ee" stroke-width="2" stroke-linejoin="round"/>
+  <path d="M50 52v12h12M30 72h24M30 80h24M30 88h16" fill="none" stroke="#22d3ee" stroke-width="2" opacity=".7"/>
+  <g class="class"><rect x="28" y="96" width="28" height="10" rx="5" fill="#2dd4bf"/><path d="M38 101l3 3 5-6" fill="none" stroke="#0b1224" stroke-width="2"/></g>
+
+  <!-- MCP server and vLLM engine -->
+  <rect class="box mcp" x="128" y="54" width="64" height="56" rx="10" fill="#22d3ee" stroke="#22d3ee" stroke-width="2"/>
+  <text x="160" y="87" fill="#e2e8f0">MCP</text>
+  <path d="M270 54v-7M282 54v-7M294 54v-7M270 110v7M282 110v7M294 110v7M308 70h6M308 82h6M308 94h6" stroke="#a78bfa" stroke-width="2"/>
+  <rect class="box gpu" x="256" y="54" width="52" height="56" rx="6" fill="#a78bfa" stroke="#a78bfa" stroke-width="2"/>
+  <text x="282" y="87" fill="#e2e8f0">vLLM</text>
+
+  <rect class="req r1" x="66" y="71" width="6" height="6" rx="1.5" fill="#22d3ee"/>
+  <rect class="req r2" x="196" y="71" width="6" height="6" rx="1.5" fill="#22d3ee"/>
+  <g fill="#a78bfa">
+    <circle class="tok t1" cx="251" cy="90" r="3"/><circle class="tok t1 k2" cx="251" cy="90" r="3"/><circle class="tok t1 k3" cx="251" cy="90" r="3"/>
+    <circle class="tok t2" cx="121" cy="90" r="3"/><circle class="tok t2 k2" cx="121" cy="90" r="3"/><circle class="tok t2 k3" cx="121" cy="90" r="3"/>
+  </g>
+
+  <!-- Benchmark row -->
+  <g clip-path="url(#cells)"><rect x="90" y="126" width="140" height="18" fill="#1e293b"/><rect class="score" x="90" y="126" width="140" height="18" fill="#2dd4bf"/></g>
+</svg>

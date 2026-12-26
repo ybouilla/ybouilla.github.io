@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 180">
+  <!-- AI agent diagnosing an ML pipeline, animated over 10 s: a run goes through, the drift alert fires at the
+       end, the agent goes back upstream, clears the model and the warehouse, finds the root cause in the data,
+       and proposes a fix. Pure CSS, so it also plays when the SVG is shown with an <img> tag. -->
+  <style>
+    text { font: 600 10px ui-monospace, Consolas, monospace; }
+    .lab { fill: #94a3b8; text-anchor: middle; }
+    .a { animation: 10s linear infinite; }
+    .hide { opacity: 0; }
+
+    .run { animation-name: run; }
+    @keyframes run { 0% { opacity: 1; transform: none; } 13% { opacity: 1; transform: translateX(236px); } 14%, 100% { opacity: 0; transform: translateX(236px); } }
+
+    /* The alert is visible until the fix; the root cause only once the agent has found it */
+    .alert { animation-name: alert; }
+    @keyframes alert { 0%, 13% { opacity: 0; } 15%, 78% { opacity: 1; } 81%, 100% { opacity: 0; } }
+    .cause { animation-name: cause; }
+    @keyframes cause { 0%, 60% { opacity: 0; } 62%, 78% { opacity: 1; } 81%, 100% { opacity: 0; } }
+    .fixed { animation-name: fixed; }
+    @keyframes fixed { 0%, 79% { opacity: 0; } 82%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    .ok3 { animation-name: ok3; } .ok2 { animation-name: ok2; }
+    @keyframes ok3 { 0%, 38% { opacity: 0; } 40%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+    @keyframes ok2 { 0%, 49% { opacity: 0; } 51%, 95% { opacity: 1; } 99%, 100% { opacity: 0; } }
+
+    /* The agent stops under each stage, from the alert back to the data */
+    .agent { animation-name: agent; animation-timing-function: ease-in-out; }
+    @keyframes agent {
+      0%, 26% { transform: translateX(240px); } 31%, 38% { transform: translateX(160px); }
+      43%, 50% { transform: translateX(80px); } 55%, 95% { transform: none; } 100% { transform: translateX(240px); }
+    }
+    .beam { animation-name: beam; }
+    @keyframes beam {
+      0%, 17% { opacity: 0; } 19%, 25% { opacity: .35; } 27%, 31% { opacity: 0; } 33%, 37% { opacity: .35; }
+      39%, 43% { opacity: 0; } 45%, 49% { opacity: .35; } 51%, 55% { opacity: 0; } 57%, 76% { opacity: .35; } 79%, 100% { opacity: 0; }
+    }
+    .say1 { animation-name: cause; }
+    .say2 { animation-name: fixed; }
+
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .alert, .cause, .say1, .ok2, .ok3 { opacity: 1; } .beam { opacity: .35; } }
+  </style>
+  <rect width="320" height="180" fill="#0b1224"/>
+
+  <text class="lab" x="42" y="37">data</text><text class="lab" x="122" y="37">DuckDB</text>
+  <text class="lab" x="202" y="37">model</text><text class="lab" x="282" y="37">alerts</text>
+  <path d="M60 60h40m-5-5 5 5-5 5M140 60h40m-5-5 5 5-5 5M220 60h40m-5-5 5 5-5 5" fill="none" stroke="#64748b" stroke-width="2"/>
+  <rect class="a run hide" x="39" y="57" width="6" height="6" rx="1.500" fill="#22d3ee"/>
+
+  <!-- Stages -->
+  <g fill="#0b1224" stroke-width="2">
+    <rect x="24" y="43" width="36" height="34" rx="8" stroke="#22d3ee"/><rect x="104" y="43" width="36" height="34" rx="8" stroke="#22d3ee"/>
+    <rect x="184" y="43" width="36" height="34" rx="8" stroke="#a78bfa"/><rect x="264" y="43" width="36" height="34" rx="8" stroke="#a78bfa"/>
+  </g>
+  <g fill="#7f1d1d" stroke="#f87171" stroke-width="2">
+    <rect class="a cause hide" x="24" y="43" width="36" height="34" rx="8"/><rect class="a alert hide" x="264" y="43" width="36" height="34" rx="8"/>
+  </g>
+  <g fill="#134e4a" stroke="#2dd4bf" stroke-width="2">
+    <rect class="a fixed hide" x="24" y="43" width="36" height="34" rx="8"/><rect class="a fixed hide" x="264" y="43" width="36" height="34" rx="8"/>
+  </g>
+  <path d="M33 70v-8M39 70V52M45 70V56M51 70v-5" stroke="#e2e8f0" stroke-width="3.500"/>
+  <g fill="none" stroke="#e2e8f0" stroke-width="2"><ellipse cx="122" cy="53" rx="9" ry="3.500"/><path d="M113 53v13c0 2 4 3.500 9 3.500s9-1.500 9-3.500V53M113 60c0 2 4 3.500 9 3.500s9-1.500 9-3.500"/></g>
+  <g fill="#e2e8f0"><circle cx="195" cy="54" r="2.500"/><circle cx="200" cy="51" r="2.500"/><circle cx="201" cy="57" r="2.500"/><circle cx="205" cy="67" r="2.500"/><circle cx="211" cy="64" r="2.500"/><circle cx="210" cy="70" r="2.500"/></g>
+  <path d="M274 67h16c-2-2-2.500-4-2.500-8a5.500 5.500 0 0 0-11 0c0 4-.5 6-2.500 8zM280 71h4" fill="none" stroke="#e2e8f0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+
+  <!-- Stages cleared by the agent -->
+  <g stroke-linecap="round" stroke-linejoin="round">
+    <g class="a ok3 hide"><circle cx="220" cy="77" r="7" fill="#2dd4bf"/><path d="M217 77l2.500 2.500 4-5" fill="none" stroke="#0b1224" stroke-width="2"/></g>
+    <g class="a ok2 hide"><circle cx="140" cy="77" r="7" fill="#2dd4bf"/><path d="M137 77l2.500 2.500 4-5" fill="none" stroke="#0b1224" stroke-width="2"/></g>
+  </g>
+
+  <!-- Agent -->
+  <g class="a agent">
+    <path class="a beam hide" d="M42 104L25 80h34z" fill="#fbbf24"/>
+    <path d="M42 112v-6" stroke="#fbbf24" stroke-width="2"/><circle cx="42" cy="105" r="2.500" fill="#fbbf24"/>
+    <rect x="27" y="112" width="30" height="23" rx="7" fill="#0b1224" stroke="#fbbf24" stroke-width="2"/>
+    <circle cx="36" cy="122" r="2.500" fill="#fbbf24"/><circle cx="48" cy="122" r="2.500" fill="#fbbf24"/>
+    <path d="M38 129h8" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+  </g>
+
+  <!-- What the agent concludes -->
+  <g class="a say1 hide"><path d="M76 111h142a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H76a6 6 0 0 1-6-6v-2l-6-4 6-4v-2a6 6 0 0 1 6-6z" fill="#1e293b" stroke="#f87171"/><text x="80" y="127" fill="#fecaca">root cause: data drift</text></g>
+  <g class="a say2 hide"><path d="M76 111h142a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H76a6 6 0 0 1-6-6v-2l-6-4 6-4v-2a6 6 0 0 1 6-6z" fill="#1e293b" stroke="#2dd4bf"/><text x="80" y="127" fill="#99f6e4">fix: retrain the model</text></g>
+</svg>
